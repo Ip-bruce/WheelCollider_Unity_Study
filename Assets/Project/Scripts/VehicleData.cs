@@ -8,5 +8,4 @@ public class VehicleData : ScriptableObject
     public float brakePower = 1000f;
     public float maxSteeringAngle = 30f;
 
-    public float currentBrake;
 }

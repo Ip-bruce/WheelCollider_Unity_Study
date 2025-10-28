@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb83a533ab5e78646bfd705c08d97646, type: 3}
   m_Name: TractorData
   m_EditorClassIdentifier: 
-  model: Tractor
+  model: Ficha_Trator_JohnDeere
   horsepower: 1000
   brakePower: 1000
   maxSteeringAngle: 30

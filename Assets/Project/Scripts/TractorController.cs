@@ -2,29 +2,49 @@ using UnityEngine;
 
 public class TractorController : MonoBehaviour
 {
-    InputController inputController = new InputController();
+    //InputController inputController = new InputController();
     private float horizontalInput;
     private float verticalInput;
     [SerializeField] private VehicleData tractorData;
     private bool isBreaking;
+    private float currentBrake;
     [SerializeField]private WheelCollider[] wheelColliders;
     [SerializeField]private Transform[] wheelTransforms;
     // Update is called once per frame
     void Update()
     {
-        InputReceiver();
         motorControl();
         HandleColliderSteering();
         UpdateAllWheelPoses();
     }
 
-    private void InputReceiver()
+    private void OnEnable()
     {
-        inputController.UpdateInputs();
-        horizontalInput = inputController.GetHorizontalInput();
-        verticalInput = inputController.GetVerticalInput();
-        isBreaking = inputController.IsBreaking();
+        InputController.OnVerticalInput += SetVerticalInput;
+        InputController.OnHorizontalInput += SetHorizontalInput;
+        InputController.OnBreakInput += SetBrakeInput;
     }
+    private void OnDisable()
+    {
+        InputController.OnVerticalInput -= SetVerticalInput;
+        InputController.OnHorizontalInput -= SetHorizontalInput;
+        InputController.OnBreakInput -= SetBrakeInput;
+    }
+
+    private void SetVerticalInput(float vInput)
+    {
+        verticalInput = vInput;
+    }
+    private void SetHorizontalInput(float hInput)
+    {
+        horizontalInput = hInput;
+    }
+    private void SetBrakeInput(bool bInput)
+    {
+        isBreaking = bInput;
+    }
+
+
     private void motorControl()
     {
         wheelColliders[0].motorTorque = verticalInput * tractorData.horsepower;
@@ -32,15 +52,15 @@ public class TractorController : MonoBehaviour
         wheelColliders[2].motorTorque = verticalInput * tractorData.horsepower;
         wheelColliders[3].motorTorque = verticalInput * tractorData.horsepower;
 
-        tractorData.currentBrake = isBreaking ? tractorData.brakePower : 0f;
+        currentBrake = isBreaking ? tractorData.brakePower : 0f;
         applyBraking();
     }
     private void applyBraking()
     {
-        wheelColliders[0].brakeTorque = tractorData.currentBrake;
-        wheelColliders[1].brakeTorque = tractorData.currentBrake;
-        wheelColliders[2].brakeTorque = tractorData.currentBrake;
-        wheelColliders[3].brakeTorque = tractorData.currentBrake;
+        wheelColliders[0].brakeTorque = currentBrake;
+        wheelColliders[1].brakeTorque = currentBrake;
+        wheelColliders[2].brakeTorque = currentBrake;
+        wheelColliders[3].brakeTorque = currentBrake;
     }
     private void HandleColliderSteering()
     {

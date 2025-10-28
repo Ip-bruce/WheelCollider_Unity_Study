@@ -3510,6 +3510,7 @@ GameObject:
   - component: {fileID: 8109841843208969375}
   - component: {fileID: 8917165319154402854}
   - component: {fileID: 8917165319154402856}
+  - component: {fileID: 8917165319154402858}
   - component: {fileID: 8917165319154402857}
   m_Layer: 0
   m_Name: Truck
@@ -3578,6 +3579,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9c9589c47ca4d4390b9b8cc5f78f2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tractorData: {fileID: 11400000, guid: 1ea8be7c2b9de1b4b8ff32ab856527b7, type: 2}
   wheelColliders:
   - {fileID: 1200335505}
   - {fileID: 1823457072}
@@ -3588,6 +3590,18 @@ MonoBehaviour:
   - {fileID: 1072503488096344732}
   - {fileID: 409018979889312857}
   - {fileID: 5381987181931941633}
+--- !u!114 &8917165319154402858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8917165319154402853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1423265a7ffb91d47b70b44ae14e74c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &8962631585267388770
 Transform:
   m_ObjectHideFlags: 0

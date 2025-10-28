@@ -1,32 +1,22 @@
 using UnityEngine;
+using System;
 
-public class InputController
+public class InputController: MonoBehaviour
 {
-    private float horizontalInput;
-    private float verticalInput;
-    private bool isBreaking;
 
-    public void UpdateInputs()
-    {
-        horizontalInput = Input.GetAxis("Horizontal");
-        verticalInput = Input.GetAxis("Vertical");
-        isBreaking = Input.GetKey(KeyCode.Space) || Input.GetButton("Fire1"); ;
-    }    
+    public static event Action<float> OnVerticalInput;
+    public static event Action<float> OnHorizontalInput;
+    public static event Action<bool> OnBreakInput;
 
-    public float GetHorizontalInput()
+    void Update()
     {
-        Debug.Log("Horizontal Input: " + horizontalInput);
-        return horizontalInput;
+        float vInput = Input.GetAxis("Vertical");
+        float hInput = Input.GetAxis("Horizontal");
+        bool bInput = Input.GetKey(KeyCode.Space) || Input.GetButton("Fire1");
+
+        OnVerticalInput?.Invoke(vInput);
+        OnHorizontalInput?.Invoke(hInput);
+        OnBreakInput?.Invoke(bInput);
     }
-
-    public float GetVerticalInput()
-    {
-        Debug.Log("Vertical Input: " + verticalInput);
-        return verticalInput;
-    }
-
-    public bool IsBreaking()
-    {
-        return isBreaking;
-    }
+   
 }
